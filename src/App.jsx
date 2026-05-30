@@ -1,251 +1,116 @@
-import React, { useState } from 'react';
-
 const stemVault = [
   {
-    id: "g12-physics",
-    grade: "Grade 12",
-    subject: "Physics Mechanics",
-    title: "Vertical Projectile Motion & Momentum Survival Guide",
-    description: "High-yield breakdown of sign conventions, equations of motion, and isolated system momentum configurations.",
+    id: "g12-mechanics",
+    grade: "Grade 12 CAPS / IEB",
+    subject: "Physics: Pillar 1",
+    title: "Foundational Mechanics Masterclass",
+    description: "Deep dive operational framework for Vertical Projectile Motion and Momentum with fully mapped step-by-step exam mechanics.",
     content: {
       section1: {
-        title: "1. Vertical Projectile Motion Execution",
+        title: "Formula Vault & Operational Laws",
         rules: [
-          "Choose a direction as POSITIVE at the very start (e.g., UP = positive). Stick to it for the entire calculation.",
-          "Acceleration due to gravity (g) is ALWAYS 9.8 m/s² downwards. If UP is positive, then g = -9.8 m/s².",
-          "At the highest point of a projectile's flight, its instantaneous velocity is ALWAYS vf = 0 m/s."
+          "Equations of Motion: vf = vi + aΔt | vf² = vi² + 2aΔy | Δy = viΔt + ½aΔt²",
+          "Momentum & Impulse: p = mv | FnetΔt = Δp | Σp_before = Σp_after",
+          "Sign Convention Protocol: Set UP as positive (+) explicitly. Therefore, acceleration due to gravity (g) is strictly -9,8 m/s² for the entire calculation."
         ]
       },
       section2: {
-        title: "2. Momentum & Impulse Checklist",
+        title: "Worked Exam Application (Vertical Projectile Motion) — [7 Marks]",
         rules: [
-          "Always confirm the system is ISOLATED (no external frictional forces acting) before applying conservation laws.",
-          "Use the total system momentum formula: Σptotal_before = Σptotal_after.",
-          "If objects stick together after collision, combine their masses: (m1 + m2)vf.",
-          "Impulse (Fnet · Δt = Δp) is a vector quantity. Always include direction in your final change of momentum calculation."
+          "Problem Statement: A ball is thrown vertically upwards from the top of a 50m building with an initial velocity of 10 m/s. Calculate the velocity of the ball right before it hits the ground.",
+          "Step 1 [Identify Knowns]: vi = +10 m/s (Upward) | a = -9,8 m/s² | Δy = -50 m (Downward displacement relative to launch point) | vf = ?",
+          "Step 2 [Formula Selection]: Choose vf² = vi² + 2aΔy to eliminate time from the baseline configuration. [1 Mark]",
+          "Step 3 [Substitution]: vf² = (10)² + 2(-9,8)(-50) [1 Mark]",
+          "Step 4 [Algebraic Execution]: vf² = 100 + 980 ==> vf² = 1080 ==> vf = √1080 [1 Mark]",
+          "Step 5 [Final Value & Vector]: vf = -32,86 m/s ==> Magnitude = 32,86 m/s downwards. [1 Mark]"
+        ]
+      }
+    }
+  },
+  {
+    id: "g12-waves",
+    grade: "Grade 12 CAPS / IEB",
+    subject: "Physics: Pillar 2",
+    title: "Waves, Sound & The Doppler Effect",
+    description: "Core algebraic parsing for relative wave frequencies during source/listener motion vectors.",
+    content: {
+      section1: {
+        title: "Formula Vault & Operational Laws",
+        rules: [
+          "Doppler Equation: f_L = ((v ± v_L) / (v ± v_S)) * f_S",
+          "v = speed of sound in air (typically 340 m/s or 343 m/s as stated in your data sheet).",
+          "Sign Matrix Rule: Listener moving TOWARDS source = +v_L | Source moving TOWARDS listener = -v_S (Denom decreases to increase output frequency)."
+        ]
+      },
+      section2: {
+        title: "Worked Exam Application (Emergency Vehicle) — [5 Marks]",
+        rules: [
+          "Problem Statement: An ambulance emitting a siren at 450 Hz approaches a stationary observer at a constant speed of 30 m/s. Take speed of sound as 340 m/s. Calculate the frequency detected by the observer.",
+          "Step 1 [Identify Knowns]: f_S = 450 Hz | v = 340 m/s | v_S = 30 m/s (approaching) | v_L = 0 m/s (stationary)",
+          "Step 2 [Formula]: f_L = (v / (v - v_S)) * f_S [1 Mark]",
+          "Step 3 [Substitution]: f_L = (340 / (340 - 30)) * 450 [1 Mark]",
+          "Step 4 [Execution]: f_L = (340 / 310) * 450 ==> f_L = 1,09677 * 450 [1 Mark]",
+          "Step 5 [Final Value]: f_L = 493,55 Hz [1 Mark]"
+        ]
+      }
+    }
+  },
+  {
+    id: "g12-electromagnetism",
+    grade: "Grade 12 CAPS / IEB",
+    subject: "Physics: Pillar 3",
+    title: "Electromagnetism & Electrodynamics Engine",
+    description: "Advanced operational parameters for alternating current (AC) fields, generators, motors, and Root-Mean-Square (RMS) metrics.",
+    content: {
+      section1: {
+        title: "Formula Vault & Operational Laws",
+        rules: [
+          "Ohm's & Power Law: V = IR | P = VI | P = I²R | P = V²/R",
+          "RMS Alternating Currents: I_rms = I_max / √2 | V_rms = V_max / √2",
+          "Average Power Output: P_avg = V_rms * I_rms | P_avg = I_rms² * R",
+          "Lenz's Law & Faraday's Law: Induced EMF is directly proportional to the rate of change of magnetic flux linking the circuit."
+        ]
+      },
+      section2: {
+        title: "Worked Exam Application (AC Generator Logic) — [5 Marks]",
+        rules: [
+          "Problem Statement: An alternating current generator delivers a maximum voltage output (V_max) of 311V to a heating element with a resistance of 40Ω. Calculate the average power dissipated.",
+          "Step 1 [Identify Knowns]: V_max = 311 V | R = 40 Ω",
+          "Step 2 [RMS Calculation]: V_rms = V_max / √2 = 311 / 1,4142 = 219,91 V [1 Mark]",
+          "Step 3 [Power Formula selection]: P_avg = (V_rms)² / R [1 Mark]",
+          "Step 4 [Substitution]: P_avg = (219,91)² / 40 [1 Mark]",
+          "Step 5 [Final Value]: P_avg = 48360,41 / 40 = 1209,01 Watts (W). [1 Mark]"
+        ]
+      }
+    }
+  },
+  {
+    id: "g12-modern-physics",
+    grade: "Grade 12 CAPS / IEB",
+    subject: "Physics: Pillar 4",
+    title: "Modern Physics & Quantum Phenomenon",
+    description: "Analytical mapping of the Photoelectric Effect, work function dynamics, and atomic line emission spectrum transitions.",
+    content: {
+      section1: {
+        title: "Formula Vault & Operational Laws",
+        rules: [
+          "Photon Energy: E = hf | E = hc / λ (where h = Planck's constant 6,63 x 10⁻³⁴ J·s).",
+          "Photoelectric Equation: E = W_0 + E_kmax ==> hf = hf_0 + ½m(v_max)²",
+          "W_0 is the work function of the metal surface (minimum energy required to eject an electron). f_0 is the threshold frequency."
+        ]
+      },
+      section2: {
+        title: "Worked Exam Application (Photoelectric Emission) — [6 Marks]",
+        rules: [
+          "Problem Statement: Light with a frequency of 7,5 x 10¹⁴ Hz is shone onto a cesium metal plate. If the work function of cesium is 3,0 x 10⁻¹⁹ J, calculate the maximum kinetic energy of the ejected photoelectrons.",
+          "Step 1 [Identify Knowns]: f = 7,5 x 10¹⁴ Hz | W_0 = 3,0 x 10⁻¹十九 J | h = 6,63 x 10⁻³⁴ J·s",
+          "Step 2 [Calculate Total Photon Energy]: E = hf = (6,63 x 10⁻³⁴)(7,5 x 10¹⁴) = 4,9725 x 10⁻¹十九 J [1 Mark]",
+          "Step 3 [Photoelectric Formula]: E = W_0 + E_kmax [1 Mark]",
+          "Step 4 [Substitution]: 4,9725 x 10⁻¹十九 = (3,0 x 10⁻¹十九) + E_kmax [1 Mark]",
+          "Step 5 [Execution]: E_kmax = 4,9725 x 10⁻¹十九 - 3,0 x 10⁻¹十九 [1 Mark]",
+          "Step 6 [Final Value]: E_kmax = 1,97 x 10⁻¹十九 Joules (J). [1 Mark]"
         ]
       }
     }
   }
 ];
-
-export default function App() {
-  const [activeFilter, setActiveFilter] = useState('all');
-  const [openAsset, setOpenAsset] = useState(null);
-
-  const toggleAsset = (id) => {
-    if (openAsset === id) {
-      setOpenAsset(null);
-    } else {
-      setOpenAsset(id);
-    }
-  };
-
-  return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-300 relative overflow-hidden">
-      {/* Background Grid Pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#0f172a_1px,transparent_1px),linear-gradient(to_bottom,#0f172a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-60 pointer-events-none" />
-
-      {/* Top Header */}
-      <header className="border-b border-slate-900 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50 transition-all duration-300">
-        <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center font-bold text-slate-950 tracking-wider shadow-lg shadow-emerald-500/10">
-              OM
-            </div>
-            <div>
-              <h1 className="text-lg font-semibold text-slate-200 tracking-tight leading-none mb-1">Mr. Oratile Mogotsi</h1>
-              <span className="text-xs font-mono text-emerald-500 tracking-wider uppercase">High-Capacity Execution Engine</span>
-            </div>
-          </div>
-
-          {/* Navigation Filter Buttons */}
-          <nav className="flex bg-slate-900/60 p-1 rounded-xl border border-slate-800/80 backdrop-blur-sm">
-            {['all', 'tutoring', 'data'].map((filter) => (
-              <button
-                key={filter}
-                onClick={() => setActiveFilter(filter)}
-                className={`px-4 py-2 rounded-lg text-xs font-medium tracking-wide uppercase transition-all duration-200 ${
-                  activeFilter === filter
-                    ? 'bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 font-semibold shadow-md'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
-                }`}
-              >
-                {filter === 'all' ? 'Full Hub' : filter === 'tutoring' ? 'STEM Academy' : 'Data Systems'}
-              </button>
-            ))}
-          </nav>
-        </div>
-      </header>
-
-      {/* Main Container */}
-      <main className="max-w-6xl mx-auto px-6 py-12 relative z-10">
-        {/* Intro Hero Section */}
-        <div className="max-w-3xl mb-16 animate-fade-in">
-          <h2 className="text-4xl sm:text-5xl font-bold text-white tracking-tight mb-6 leading-[1.15]">
-            High-Performance Academic Architecture <br />
-            <span className="bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 bg-clip-text text-transparent">
-              & Custom Data Solutions
-            </span>
-          </h2>
-          <p className="text-lg text-slate-400 leading-relaxed font-normal">
-            Demystifying complex STEM fields for elite high school performance while engineering advanced, automated backend logic configurations for structural operational optimization.
-          </p>
-        </div>
-
-        {/* Content Grid Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-          
-          {/* LEFT & CENTER COLUMNS: SERVICES */}
-          <div className="lg:col-span-2 space-y-8">
-            
-            {/* Service Card 1: STEM Tutoring */}
-            {(activeFilter === 'all' || activeFilter === 'tutoring') && (
-              <section className="bg-slate-900/40 border border-slate-900 rounded-2xl p-8 hover:border-slate-800/80 transition-all duration-300 backdrop-blur-sm group hover:shadow-xl hover:shadow-emerald-500/[0.02]">
-                <div className="flex items-start justify-between mb-6">
-                  <div>
-                    <span className="text-xs font-mono text-emerald-500 tracking-widest uppercase block mb-2">Service Line // 01</span>
-                    <h3 className="text-2xl font-bold text-white group-hover:text-emerald-400 transition-colors duration-200">STEM Performance Tutoring</h3>
-                  </div>
-                  <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl text-slate-400 font-mono text-sm group-hover:border-emerald-500/20 group-hover:text-emerald-400 transition-all duration-300">
-                    G8 – G12
-                  </div>
-                </div>
-                <p className="text-slate-400 leading-relaxed mb-6">
-                  Specialized, high-impact curriculum targeting Mathematics and Physics. Engineered to systematically break down complex mechanics, mathematical functions, and theoretical frameworks into digestible, tactical operational workflows for top-tier academic results.
-                </p>
-                <div className="flex flex-wrap gap-3 mb-8">
-                  {['Pure Mathematics', 'Physical Sciences', 'Exam Strategy', 'Curriculum Mapping'].map((tag) => (
-                    <span key={tag} className="px-3 py-1.5 bg-slate-950 border border-slate-900 text-slate-400 font-mono text-xs rounded-lg">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <a 
-                  href="https://wa.me/27620365917" 
-                  target="_blank" 
-                  rel="noreferrer" 
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-slate-950 border border-slate-800 rounded-xl text-sm font-medium text-emerald-400 hover:bg-emerald-500 hover:text-slate-950 hover:border-emerald-500 transition-all duration-200 shadow-sm"
-                >
-                  Initiate Secure Intake
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                  </svg>
-                </a>
-              </section>
-            )}
-
-            {/* Service Card 2: Custom Data Solutions */}
-            {(activeFilter === 'all' || activeFilter === 'data') && (
-              <section className="bg-slate-900/40 border border-slate-900 rounded-2xl p-8 hover:border-slate-800/80 transition-all duration-300 backdrop-blur-sm group hover:shadow-xl hover:shadow-teal-500/[0.02]">
-                <div className="flex items-start justify-between mb-6">
-                  <div>
-                    <span className="text-xs font-mono text-teal-400 tracking-widest uppercase block mb-2">Service Line // 02</span>
-                    <h3 className="text-2xl font-bold text-white group-hover:text-teal-400 transition-colors duration-200">Custom Spreadsheet Architecture</h3>
-                  </div>
-                  <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl text-slate-400 font-mono text-sm group-hover:border-teal-500/20 group-hover:text-teal-400 transition-all duration-300">
-                    VBA / Engine
-                  </div>
-                </div>
-                <p className="text-slate-400 leading-relaxed mb-6">
-                  Designing and deploying automated Microsoft Excel systems and reporting pipelines. Specializing in macro automation, complex formula logic integration, and dynamic dashboard creation to eliminate administrative bottlenecks for local enterprises.
-                </p>
-                <div className="flex flex-wrap gap-3 mb-8">
-                  {['Macro Automation', 'Formula Optimization', 'Data Models', 'Dashboard Engine'].map((tag) => (
-                    <span key={tag} className="px-3 py-1.5 bg-slate-950 border border-slate-900 text-slate-400 font-mono text-xs rounded-lg">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <button className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-slate-950 border border-slate-800 rounded-xl text-sm font-medium text-teal-400 hover:bg-teal-500 hover:text-slate-950 hover:border-teal-500 transition-all duration-200 shadow-sm">
-                  Request Architecture Blueprint
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                  </svg>
-                </button>
-              </section>
-            )}
-
-          </div>
-
-          {/* RIGHT COLUMN: SIDEBAR / ASSET ENGINE */}
-          <div className="space-y-8">
-            <section className="bg-gradient-to-b from-slate-900/60 to-slate-950/20 border border-slate-900 rounded-2xl p-6 backdrop-blur-sm relative overflow-hidden group">
-              {/* Decorative side accent */}
-              <div className="absolute top-0 right-0 h-full w-1 bg-gradient-to-b from-amber-500/40 to-transparent" />
-              
-              <div className="flex items-center gap-2 mb-6">
-                <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
-                <h4 className="text-xs font-mono text-slate-400 tracking-widest uppercase">Asset Engine / Repository</h4>
-              </div>
-
-              {stemVault.map((asset) => {
-                const isExpanded = openAsset === asset.id;
-                return (
-                  <div key={asset.id} className="bg-slate-950/80 border border-slate-900/60 rounded-xl p-5 hover:border-slate-800 transition-all duration-200">
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="text-[10px] font-mono text-amber-500 bg-amber-500/5 px-2 py-0.5 rounded border border-amber-500/10">
-                        {asset.grade}
-                      </span>
-                      <span className="text-xs font-mono text-slate-500">v1.1.0</span>
-                    </div>
-                    <h5 className="text-sm font-bold text-white mb-2 tracking-tight">{asset.title}</h5>
-                    <p className="text-xs text-slate-400 leading-relaxed mb-4">
-                      {asset.description}
-                    </p>
-                    
-                    {/* Interactive Dropdown Content Drawer */}
-                    {isExpanded && (
-                      <div className="my-4 pt-4 border-t border-slate-900 space-y-4 font-sans text-xs text-slate-300 bg-slate-950 rounded-lg p-3 border border-slate-800/50">
-                        <div>
-                          <h6 className="font-mono text-amber-400 font-semibold mb-2">{asset.content.section1.title}</h6>
-                          <ul className="list-disc pl-4 space-y-1.5 text-slate-400">
-                            {asset.content.section1.rules.map((rule, idx) => (
-                              <li key={idx}>{rule}</li>
-                            ))}
-                          </ul>
-                        </div>
-                        <div>
-                          <h6 className="font-mono text-amber-400 font-semibold mb-2">{asset.content.section2.title}</h6>
-                          <ul className="list-disc pl-4 space-y-1.5 text-slate-400">
-                            {asset.content.section2.rules.map((rule, idx) => (
-                              <li key={idx}>{rule}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
-                    )}
-
-                    <button 
-                      onClick={() => toggleAsset(asset.id)}
-                      className={`w-full py-2.5 font-medium text-xs rounded-lg border transition-all duration-200 tracking-wide uppercase ${
-                        isExpanded 
-                          ? 'bg-amber-500 text-slate-950 border-amber-500 font-bold'
-                          : 'bg-slate-900 hover:bg-amber-500/10 text-slate-300 hover:text-amber-400 border-slate-800 hover:border-amber-500/30'
-                      }`}
-                    >
-                      {isExpanded ? 'Collapse Blueprint' : 'Expand Survival Guide'}
-                    </button>
-                  </div>
-                );
-              })}
-            </section>
-          </div>
-
-        </div>
-      </main>
-
-      {/* System Footer */}
-      <footer className="max-w-6xl mx-auto px-6 py-12 mt-12 border-t border-slate-900 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p className="text-xs font-mono text-slate-600">
-          &copy; 2026 Mr. Oratile Mogotsi. All intellectual and logic assets reserved.
-        </p>
-        <div className="flex gap-6 text-xs font-mono text-slate-500">
-          <span className="hover:text-emerald-400 cursor-pointer transition-colors">Vite + React Deployment</span>
-          <span className="text-slate-800">|</span>
-          <span className="hover:text-teal-400 cursor-pointer transition-colors">Tailwind CSS Pipeline</span>
-        </div>
-      </footer>
-    </div>
-  );
-}
