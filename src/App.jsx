@@ -1,7 +1,45 @@
 import React, { useState } from 'react';
 
+const stemVault = [
+  {
+    id: "g12-physics",
+    grade: "Grade 12",
+    subject: "Physics Mechanics",
+    title: "Vertical Projectile Motion & Momentum Survival Guide",
+    description: "High-yield breakdown of sign conventions, equations of motion, and isolated system momentum configurations.",
+    content: {
+      section1: {
+        title: "1. Vertical Projectile Motion Execution",
+        rules: [
+          "Choose a direction as POSITIVE at the very start (e.g., UP = positive). Stick to it for the entire calculation.",
+          "Acceleration due to gravity (g) is ALWAYS 9.8 m/s² downwards. If UP is positive, then g = -9.8 m/s².",
+          "At the highest point of a projectile's flight, its instantaneous velocity is ALWAYS vf = 0 m/s."
+        ]
+      },
+      section2: {
+        title: "2. Momentum & Impulse Checklist",
+        rules: [
+          "Always confirm the system is ISOLATED (no external frictional forces acting) before applying conservation laws.",
+          "Use the total system momentum formula: Σptotal_before = Σptotal_after.",
+          "If objects stick together after collision, combine their masses: (m1 + m2)vf.",
+          "Impulse (Fnet · Δt = Δp) is a vector quantity. Always include direction in your final change of momentum calculation."
+        ]
+      }
+    }
+  }
+];
+
 export default function App() {
   const [activeFilter, setActiveFilter] = useState('all');
+  const [openAsset, setOpenAsset] = useState(null);
+
+  const toggleAsset = (id) => {
+    if (openAsset === id) {
+      setOpenAsset(null);
+    } else {
+      setOpenAsset(id);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-300 relative overflow-hidden">
@@ -141,19 +179,56 @@ export default function App() {
                 <h4 className="text-xs font-mono text-slate-400 tracking-widest uppercase">Asset Engine / Repository</h4>
               </div>
 
-              <div className="bg-slate-950/80 border border-slate-900/60 rounded-xl p-5 hover:border-slate-800 transition-all duration-200">
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[10px] font-mono text-amber-500 bg-amber-500/5 px-2 py-0.5 rounded border border-amber-500/10">Active Build</span>
-                  <span className="text-xs font-mono text-slate-500">v1.0.4</span>
-                </div>
-                <h5 className="text-sm font-bold text-white mb-2 tracking-tight">Grade 12 Physics Mechanics Survival Guide</h5>
-                <p className="text-xs text-slate-400 leading-relaxed mb-4">
-                  A high-yield analytical breakdown of Newtons Laws, Momentum, and Work-Energy-Power theorems.
-                </p>
-                <button className="w-full py-2.5 bg-slate-900 hover:bg-amber-500 text-slate-300 hover:text-slate-950 font-medium text-xs rounded-lg border border-slate-800 hover:border-amber-500 transition-all duration-200 tracking-wide uppercase">
-                  Get Print Configuration
-                </button>
-              </div>
+              {stemVault.map((asset) => {
+                const isExpanded = openAsset === asset.id;
+                return (
+                  <div key={asset.id} className="bg-slate-950/80 border border-slate-900/60 rounded-xl p-5 hover:border-slate-800 transition-all duration-200">
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-[10px] font-mono text-amber-500 bg-amber-500/5 px-2 py-0.5 rounded border border-amber-500/10">
+                        {asset.grade}
+                      </span>
+                      <span className="text-xs font-mono text-slate-500">v1.1.0</span>
+                    </div>
+                    <h5 className="text-sm font-bold text-white mb-2 tracking-tight">{asset.title}</h5>
+                    <p className="text-xs text-slate-400 leading-relaxed mb-4">
+                      {asset.description}
+                    </p>
+                    
+                    {/* Interactive Dropdown Content Drawer */}
+                    {isExpanded && (
+                      <div className="my-4 pt-4 border-t border-slate-900 space-y-4 font-sans text-xs text-slate-300 bg-slate-950 rounded-lg p-3 border border-slate-800/50">
+                        <div>
+                          <h6 className="font-mono text-amber-400 font-semibold mb-2">{asset.content.section1.title}</h6>
+                          <ul className="list-disc pl-4 space-y-1.5 text-slate-400">
+                            {asset.content.section1.rules.map((rule, idx) => (
+                              <li key={idx}>{rule}</li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div>
+                          <h6 className="font-mono text-amber-400 font-semibold mb-2">{asset.content.section2.title}</h6>
+                          <ul className="list-disc pl-4 space-y-1.5 text-slate-400">
+                            {asset.content.section2.rules.map((rule, idx) => (
+                              <li key={idx}>{rule}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    )}
+
+                    <button 
+                      onClick={() => toggleAsset(asset.id)}
+                      className={`w-full py-2.5 font-medium text-xs rounded-lg border transition-all duration-200 tracking-wide uppercase ${
+                        isExpanded 
+                          ? 'bg-amber-500 text-slate-950 border-amber-500 font-bold'
+                          : 'bg-slate-900 hover:bg-amber-500/10 text-slate-300 hover:text-amber-400 border-slate-800 hover:border-amber-500/30'
+                      }`}
+                    >
+                      {isExpanded ? 'Collapse Blueprint' : 'Expand Survival Guide'}
+                    </button>
+                  </div>
+                );
+              })}
             </section>
           </div>
 
